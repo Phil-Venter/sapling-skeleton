@@ -10,8 +10,10 @@ RUN composer dump-autoload --no-dev --optimize
 
 FROM dunglas/frankenphp:1-php8.4
 
+# php.ini-production still sends PHP's exact version in an X-Powered-By header.
 RUN install-php-extensions opcache \
-	&& cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+	&& cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+	&& echo 'expose_php = Off' > "$PHP_INI_DIR/conf.d/expose-php.ini"
 
 # Runs as a user without root, which may still bind port 80 and write the database and certificates in /data and /config.
 RUN useradd --system app \
