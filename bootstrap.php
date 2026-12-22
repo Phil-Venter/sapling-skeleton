@@ -2,7 +2,7 @@
 
 use Sapling\App;
 use Sapling\Config;
-use Sapling\Db;
+use Sapling\Database\Db;
 use Sapling\Http\Middleware\Csrf;
 use Sapling\Http\Middleware\SecurityHeaders;
 use Sapling\Http\Response;

@@ -1,8 +1,8 @@
 <?php
 
 use Sapling\App;
-use Sapling\Db;
-use Sapling\Migrations;
+use Sapling\Database\Db;
+use Sapling\Database\Migrations;
 
 // PHPUnit lowers error_reporting() during tests, which hides the warnings Sapling turns into crashes.
 pest()->beforeEach(function () {
